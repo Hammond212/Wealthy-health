@@ -625,6 +625,12 @@ html.studio .sx-fab svg{width:20px;height:20px}
 html.studio.dark .sx-fab{background:var(--s-acc);color:var(--s-acct)}
 @media (max-width:999px){html.studio .sx-fab{bottom:calc(78px + env(safe-area-inset-bottom));right:14px;padding:.75em 1.1em;font-size:12.5px}}
 </style>
+<style id="logo-css">
+.sx-logo{gap:12px;padding:22px 22px 14px}
+.sx-logo img{height:34px;width:auto;display:block;flex:none}
+.sx-logo b{font:600 13.5px/1.1 var(--sans);letter-spacing:.2em}
+html.studio.dark .sx-logo img{filter:brightness(0) invert(.93)}
+</style>
 </head>
 <body>
 <div id="ambient" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
@@ -1759,7 +1765,7 @@ function glyphs(){
 function nav(p,label,icn){return '<button type="button" data-p="'+p+'" id="nv-'+p+'">'+ic(icn)+label+'<em></em></button>'}
 function build(){
   el.innerHTML=
-  '<aside class="sx-side"><div class="sx-logo"><i>'+ic('lotus')+'</i><b>wealthy health<s>.</s></b></div>'+
+  '<aside class="sx-side"><div class="sx-logo"><img src="'+((document.querySelector('.drawer__h img')||{}).src||'')+'" alt="" /><b>WEALTHY HEALTH</b></div>'+
   '<button class="sx-ws" type="button"><span class="w">W</span><span><b>Wealthy Health</b><small>Massage &amp; mobile spa</small></span>'+ic('down')+'</button>'+
   '<nav class="sx-nav" aria-label="Main"><h6>Your spa</h6>'+nav('overview','Overview','grid')+nav('bookings','Bookings','cal')+nav('clients','Clients','users')+nav('treatments','Treatments','clip')+
   '<h6>Operations</h6>'+nav('revenue','Revenue','wallet')+nav('travel','Travel &amp; quotes','pin')+nav('enquiries','Enquiries','chat')+
