@@ -543,6 +543,80 @@ html.studio.dark #sxLegacy .btn--solid{color:#0d1829}
 html.studio #asOpen{display:none!important}
 .sx-ws small{white-space:nowrap}.sx-ws{gap:10px;padding:10px 12px}
 .sx-nav button{padding:9px 12px}.sx-nav h6{margin:14px 10px 6px}
+
+/* ===== assistant in the studio layout ===== */
+html.studio{--sp-bg:#fbf7f1;--sp-card:#fff;--sp-card2:#f4ece1;--sp-line:rgba(74,46,38,.14);--sp-fg:#2b1f1a;--sp-mut:rgba(43,31,26,.62);--sp-acc:#b4480f;--sp-acct:#fff}
+html.studio.dark{--sp-bg:#101e33;--sp-card:#13233b;--sp-card2:#182a45;--sp-line:rgba(160,190,235,.16);--sp-fg:#e9eef7;--sp-mut:rgba(220,230,246,.62);--sp-acc:#8fb6ee;--sp-acct:#0d1829}
+html.studio .aspan{top:0;right:0;bottom:0;left:auto;width:430px;height:100vh;max-width:100vw;border-radius:0;border:0;border-left:1px solid var(--sp-line);background:var(--sp-bg);color:var(--sp-fg);box-shadow:-30px 0 60px -30px rgba(0,0,0,.45);animation:as-slide .45s cubic-bezier(.2,.8,.2,1)}
+html.studio.dark .aspan{background:var(--sp-bg)}
+html.studio .asmic{background:var(--sp-card)!important;color:var(--sp-fg)!important;border:1px solid var(--sp-line)!important;border-radius:11px;padding:0 12px;min-height:44px;font:600 13px var(--sans)}
+@keyframes as-slide{from{transform:translateX(100%);opacity:.4}to{transform:none;opacity:1}}
+html.studio .aspan__h{background:transparent;color:var(--sp-fg);padding:20px 22px 14px;border-bottom:1px solid var(--sp-line);font:500 28px/1 'Cormorant Garamond',Georgia,serif}
+html.studio .aspan__h b::before{content:'✦ ';color:var(--sp-acc);font-size:20px}
+html.studio .aspan__h button{color:var(--sp-mut);font:600 13px var(--sans);border:1px solid var(--sp-line);border-radius:9px;min-height:34px}
+html.studio .aspan__h button:hover{color:var(--sp-fg);border-color:var(--sp-acc)}
+html.studio .aspan__log{background:transparent;padding:18px 20px;gap:12px}
+html.studio .as__m{background:var(--sp-card);color:var(--sp-fg);border:1px solid var(--sp-line);border-radius:16px 16px 16px 5px;font-size:14.5px;animation:as-pop .35s cubic-bezier(.2,.8,.2,1)}
+html.studio .as__m.me{background:var(--sp-acc);color:var(--sp-acct);border-color:var(--sp-acc);border-radius:16px 16px 5px 16px}
+html.studio .as__m small,html.studio .as__d{color:var(--sp-mut)}
+html.studio .as__b{border-top-color:var(--sp-line)}
+html.studio .as__a{color:var(--sp-acc)}
+html.studio .as__y button,html.studio .aspan__q button,html.studio .as__x button{min-height:36px;padding:0 14px;border:1px solid var(--sp-line);border-radius:999px;background:var(--sp-card);color:var(--sp-fg);font:600 13px var(--sans);transition:border-color .2s,transform .2s}
+html.studio .as__y button:hover,html.studio .aspan__q button:hover,html.studio .as__x button:hover{border-color:var(--sp-acc);transform:translateY(-1px)}
+html.studio .as__y button:first-child:not(.as__c button){background:var(--sp-acc);color:var(--sp-acct);border-color:var(--sp-acc)}
+html.studio .as__c{flex-wrap:wrap}html.studio .as__c button:first-child{background:var(--sp-card)!important;color:var(--sp-fg)!important;border-color:var(--sp-line)!important}
+.as__x{display:flex;gap:6px;flex:none}.as__x button{min-height:30px!important;padding:0 10px!important;font-size:12px!important}
+html.studio .aspan__q{border-top-color:var(--sp-line);flex-wrap:wrap;overflow:visible}
+html.studio .aspan__f{border-top-color:var(--sp-line);background:transparent}
+html.studio .aspan .aspan__f input{background:var(--sp-card)!important;color:var(--sp-fg)!important;border:1px solid var(--sp-line)!important;border-radius:11px;padding:0 14px!important;min-height:44px}
+html.studio .aspan .aspan__f input:focus{border-color:var(--sp-acc)!important}
+html.studio .aspan__f .btn--solid{background:var(--sp-acc);color:var(--sp-acct);border-color:var(--sp-acc);border-radius:11px}
+html.studio .aspan__v{background:var(--sp-card2);border-color:var(--sp-line)}
+.as__c{display:flex;gap:8px;margin-top:10px}
+@keyframes as-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.as__x button{border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600}
+@media (prefers-reduced-motion:reduce){html.studio .aspan,html.studio .as__m{animation:none}}
+
+/* ===== studio on phones and tablets (<1000px) ===== */
+.sx-mb,.sx-bn,.sx-fab{display:none}
+html.studio #asOpen{display:none!important}
+@media (min-width:1000px){html.studio #asOpen{display:none!important}}
+@media (max-width:999px){
+ html.studio #studio{grid-template-columns:minmax(0,1fr)}
+ .sx-side{position:fixed;left:0;top:0;bottom:0;width:284px;max-width:86vw;z-index:35;transform:translateX(-104%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:none}
+ .sx-side.open{transform:none;box-shadow:30px 0 60px -30px rgba(0,0,0,.5)}
+ .sx-mb{display:grid}
+ .sx-top{flex-wrap:wrap;height:auto;padding:10px 14px;gap:6px 8px}
+ .sx-crumb{flex:1;min-width:0}.sx-crumb span:first-child,.sx-crumb svg{display:none}.sx-crumb b{font-size:17px}
+ .sx-search{order:9;flex:1 1 100%;width:100%!important;margin:0;height:40px}.sx-search:focus-within{width:100%!important}.sx-search kbd,.sx-date{display:none}
+ .sx-page{padding:20px 16px 110px}#sxLegacy{padding:16px 14px 110px}
+ .sx-h{flex-wrap:wrap;gap:14px;margin-bottom:18px}.sx-h h1{font-size:34px}.sx-h p{font-size:14.5px;margin-top:8px}
+ .sx-act{width:100%}.sx-act .sx-btn{flex:1;justify-content:center}
+ .sx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sx-kpi{padding:14px}.sx-kpi .ti{margin-bottom:10px}.sx-kpi .lb{font-size:13px}
+ .sx-kpi .nv{font-size:26px;flex-wrap:wrap;gap:6px}.sx-kpi .ft{flex-direction:column;align-items:flex-start;font-size:12px}.sx-spark{display:none}
+ .sx-card{padding:16px;border-radius:16px}.sx-big{font-size:28px;flex-wrap:wrap;gap:8px}.sx-grid,.sx-two{gap:12px}
+ .sx-tl .r{grid-template-columns:50px 28px minmax(0,1fr) auto}.sx-tl .r::before{left:calc(50px + 24px)}
+ .sx-tg{grid-template-columns:minmax(0,1fr)}.sx-tc{min-height:0}.sx-tc .ti{margin-bottom:14px}
+ .sx-rows .r{grid-template-columns:18px 36px minmax(0,1fr) auto;gap:10px}
+ .sx-bars .b{grid-template-columns:92px minmax(0,1fr) 70px}
+ .sx-foot{flex-direction:column;gap:6px;align-items:flex-start}
+ /* tables become cards */
+ .sx-tw{overflow:visible}.sx-t,.sx-t tbody{display:block}.sx-t thead{display:none}
+ .sx-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:14px 2px;border-bottom:1px solid var(--s-line)}
+ .sx-t tbody tr:last-child{border-bottom:0}
+ .sx-t td{display:block;padding:0;border:0;font-size:13px;color:var(--s-mut)}
+ .sx-t td:first-child{grid-column:1;font-size:15px;color:var(--s-fg)}.sx-t td:last-child{grid-column:2;grid-row:1;align-self:center}
+ .sx-t td:not(:first-child):not(:last-child){grid-column:1/-1}.sx-t tbody tr:hover td{background:none}
+ .sx-dr{width:100vw;padding:22px 18px 40px}.sx-md form{padding:20px}.sx-md .g{grid-template-columns:1fr}
+ .sx-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding-bottom:4px;scrollbar-width:none}.sx-chips button{flex:none}
+ .sx-bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;height:calc(64px + env(safe-area-inset-bottom));padding:6px 6px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--s-side) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--s-line)}
+ .sx-bn button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--s-mut);border-radius:12px;transition:color .25s,background .25s}
+ .sx-bn button.on{color:var(--s-acc);background:var(--s-act)}.sx-bn button:active{transform:scale(.94)}
+ .sx-bn i{position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:#e8825a;display:none}
+ html.studio .aspan{width:100%;height:100%}
+}
+@media (max-width:999px){.sx-fab{display:grid;position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:24;width:50px;height:50px;border-radius:50%;place-items:center;background:var(--s-acc);color:var(--s-acct);box-shadow:0 12px 28px -8px var(--s-glow);transition:transform .25s}.sx-fab:active{transform:scale(.92)}.sx-fab svg{width:22px;height:22px}}
+@media (max-width:380px){.sx-kpi .nv{font-size:22px}.sx-h h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -614,7 +688,7 @@ html.studio #asOpen{display:none!important}
   <div class="aspan__h"><b>Assistant</b><span><button type="button" id="asVoice" aria-pressed="false" hidden>Voice replies: off</button><button type="button" id="asClose" aria-label="Close assistant">Close</button></span></div>
   <div class="aspan__v" id="asVoiceRow" hidden><label for="asVoiceSel">Voice</label><select id="asVoiceSel"></select><select id="asRate" aria-label="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></div>
   <div class="aspan__log" id="asLog" aria-live="polite"></div>
-  <div class="aspan__q"><button data-q="today">Today</button><button data-q="tomorrow">Tomorrow</button><button data-q="needs action">Needs action</button><button data-q="who needs a reminder">Reminders due</button><button data-q="earnings this week">Earnings</button><button data-q="help">Help</button></div>
+  <div class="aspan__q"><button data-q="today">Today</button><button data-q="tomorrow">Tomorrow</button><button data-q="needs action">Needs action</button><button data-q="who needs a reminder">Reminders due</button><button data-q="insights">Insights</button><button data-q="free time today">Free time</button><button data-q="earnings this week">Earnings</button><button data-q="top clients">Top clients</button><button data-q="undo">Undo</button><button data-q="help">Help</button></div>
   <form class="aspan__f" id="asForm"><button class="asmic" id="asMic" type="button" aria-label="Speak a command" hidden>Speak</button><input id="asIn" type="text" placeholder="Type a command, e.g. remind me at 5pm to call Neo" autocomplete="off" enterkeyhint="send" /><button class="btn btn--solid" type="submit">Send</button></form>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -1056,11 +1130,11 @@ function saveRem(){try{localStorage.setItem('wh_rem',JSON.stringify(remList))}ca
 function dayStart(key){return new Date(key+'T00:00:00+02:00').getTime()}
 function keyPlus(n){return dayKey(new Date(Date.now()+n*864e5).toISOString())}
 function asSay(h,me){var l=$('#asLog'),d=document.createElement('div');d.className='as__m'+(me?' me':'');d.innerHTML=h;l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
-function bkLine(b){return '<div class="as__b"><span><b>'+fmtTime(b.starts_at)+'</b> '+esc(b.customer_name)+', '+esc(b.service)+'</span><em class="pill '+b.status+'">'+b.status+'</em></div>'}
+function bkLine(b,act){return '<div class="as__b"><span><b>'+fmtTime(b.starts_at)+'</b> '+esc(b.customer_name)+', '+esc(b.service)+'</span>'+(act&&b.status==='new'?'<span class="as__x"><button data-q="confirm '+esc(b.customer_name.toLowerCase())+'">Confirm</button><button data-q="decline '+esc(b.customer_name.toLowerCase())+'">Decline</button></span>':'<em class="pill '+b.status+'">'+b.status+'</em>')+'</div>'}
 function bkList(arr,title){
   if(!arr.length)return title+': nothing.';
   var out='<p><b>'+title+' ('+arr.length+')</b></p>',last='';
-  arr.forEach(function(b){var k=dayKey(b.starts_at);if(k!==last){out+='<p class="as__d">'+dayLabel(k)+'</p>';last=k}out+=bkLine(b)});
+  arr.forEach(function(b){var k=dayKey(b.starts_at);if(k!==last){out+='<p class="as__d">'+dayLabel(k)+'</p>';last=k}out+=bkLine(b,true)});
   return out;
 }
 function live(){return bookings.filter(function(b){return b.status==='new'||b.status==='confirmed'})}
@@ -1113,7 +1187,155 @@ function checkRem(){
 setInterval(checkRem,15000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)checkRem()});
 function goTab(name){var b=document.querySelector('.tab[data-t="'+name+'"]');if(b)b.click()}
-var HELP='<p><b>Things you can ask</b></p><ul><li>brief me</li><li>free time tomorrow, who is coming friday</li><li>move Neo to friday 3pm</li><li>Neo done, finish all past</li><li>history for Neo, who has not booked in a while</li><li>today, tomorrow, this week, needs action, next</li><li>find Neo</li><li>who needs a reminder</li><li>earnings this week, earnings this month</li><li>confirm all, confirm Neo, decline Neo</li><li>remind me at 5pm to call Neo</li><li>remind me in 30 minutes to check payments</li><li>my reminders, clear reminders</li><li>block tomorrow 14:00 to 16:00 lunch</li><li>sort by newest, sort by name, sort by time</li><li>open reviews, open vouchers, open settings</li></ul>';
+/* ---------- advanced assistant ---------- */
+var CATALOG=[["Full Body Massage", 480, 650, 850, "Massage"], ["Deep Tissue Release", 550, 760, 980, "Massage"], ["Swedish Relaxation", 450, 620, 820, "Massage"], ["Hot Stone Therapy", 600, 820, 1050, "Massage"], ["Back, Neck & Shoulder Relief", 420, 590, 780, "Massage"], ["Botanical Aromatherapy Massage", 520, 720, 920, "Massage"], ["Restorative Foot Reflexology", 400, 560, 740, "Massage"], ["Professional Massage at Home", 520, 720, 940, "Mobile spa"], ["In-Office Wellness Experience", 550, 750, 960, "Mobile spa"], ["Hotel & Lodge Suite Ritual", 580, 790, 1020, "Mobile spa"], ["Couples Side-by-Side Home Spa", 980, 1350, 1720, "Mobile spa"], ["Executive Evening Sleep Ritual", 560, 770, 980, "Mobile spa"], ["Personalised Botanical Facial", 460, 640, 820, "Beauty"], ["Luxury Manicure & Pedicure Duo", 420, 580, 750, "Beauty"], ["Gentle Waxing & Skin Soothing", 350, 490, 650, "Beauty"], ["Facial & Scalp Glow Ritual", 500, 690, 880, "Beauty"], ["Kalahari Salt & Oil Body Polish", 540, 740, 950, "Body wellness"], ["Sculpting & Lymphatic Body Contouring", 620, 840, 1080, "Body wellness"], ["Full Body Rejuvenation Wrap & Massage", 650, 880, 1120, "Body wellness"]],lastUndo=null,WDN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function sd(iso){return new Date(iso).toLocaleDateString('en-GB',{timeZone:TZ,day:'numeric',month:'short'})}
+function P(n){return 'P'+Math.round(n).toLocaleString('en-US')}
+function sumB(l){return l.reduce(function(a,b){return a+(+b.total||0)},0)}
+function earnedB(b){return b.status==='done'||(b.status==='confirmed'&&new Date(b.ends_at)<new Date())}
+function okB(b){return b.status!=='cancelled'&&b.status!=='declined'}
+function addK(k,n){var d=new Date(k+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function chip(q,l){return '<button data-q="'+esc(q)+'">'+esc(l||q)+'</button>'}
+function chips(a){return '<div class="as__y as__c">'+a.map(function(x){return chip(x[0],x[1])}).join('')+'</div>'}
+function clientsOf(){var m={};bookings.forEach(function(b){if(!okB(b))return;var k=waNumber(b.customer_phone),c=m[k]=m[k]||{k:k,name:b.customer_name,phone:b.customer_phone,n:0,t:0,last:'',list:[]};c.n++;c.t+=(+b.total||0);c.list.push(b);if(b.starts_at>c.last)c.last=b.starts_at});return Object.keys(m).map(function(k){return m[k]})}
+function findClients(q){q=String(q||'').toLowerCase().trim();var dg=q.replace(/\D/g,'');if(q.length<2)return [];return clientsOf().filter(function(c){return c.name.toLowerCase().indexOf(q)>-1||(dg.length>=4&&String(c.phone).replace(/\D/g,'').indexOf(dg)>-1)})}
+function rngOf(t){
+  var td=keyPlus(0),dow=(new Date(td+'T12:00:00Z').getUTCDay()+6)%7,mk=td.slice(0,7)+'-01',d;
+  if(/last month|previous month/.test(t)){d=new Date(mk+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()-1);return {a:d.toISOString().slice(0,10),b:mk,n:'last month'}}
+  if(/last week|previous week/.test(t))return {a:addK(td,-dow-7),b:addK(td,-dow),n:'last week'};
+  if(/this week/.test(t))return {a:addK(td,-dow),b:addK(td,7-dow),n:'this week'};
+  if(/(30|thirty) days|last 30/.test(t))return {a:addK(td,-29),b:addK(td,1),n:'the last 30 days'};
+  if(/\bmonth\b/.test(t)){d=new Date(mk+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+1);return {a:mk,b:d.toISOString().slice(0,10),n:'this month'}}
+  if(/\btoday\b/.test(t))return {a:td,b:addK(td,1),n:'today'};
+  return null;
+}
+function inR(b,r){var k=dayKey(b.starts_at);return k>=r.a&&k<r.b}
+function insights(){
+  var td=keyPlus(0),mk=td.slice(0,7),d=new Date(mk+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()-1);var pk=d.toISOString().slice(0,7);
+  var cur=bookings.filter(function(b){return dayKey(b.starts_at).slice(0,7)===mk&&okB(b)}),prv=bookings.filter(function(b){return dayKey(b.starts_at).slice(0,7)===pk&&okB(b)});
+  var e1=sumB(cur.filter(earnedB)),e0=sumB(prv.filter(earnedB)),pc=e0>0?Math.round(100*(e1-e0)/e0):null;
+  var seen={},rep=0;bookings.filter(okB).slice().sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)}).forEach(function(b){var k=waNumber(b.customer_phone);if(seen[k]&&dayKey(b.starts_at).slice(0,7)===mk)rep++;seen[k]=1});
+  var tr={};cur.forEach(function(b){tr[b.service]=(tr[b.service]||0)+1});var top=Object.keys(tr).sort(function(a,b){return tr[b]-tr[a]})[0];
+  var wd=[0,0,0,0,0,0,0];bookings.filter(okB).forEach(function(b){wd[new Date(dayKey(b.starts_at)+'T12:00:00Z').getUTCDay()]++});
+  var bi=wd.indexOf(Math.max.apply(null,wd)),qi=wd.indexOf(Math.min.apply(null,wd));
+  var wait=bookings.filter(function(b){return b.status==='new'}).length,fin=cur.filter(earnedB).length,upc=live().filter(function(b){return new Date(b.ends_at)>new Date()}).length;
+  var tip=wait?'You have <b>'+wait+' request'+(wait>1?'s':'')+'</b> waiting. Replying fast wins bookings.':(Math.max.apply(null,wd)>0&&qi!==bi?WDN[qi]+' is your quietest day. Share free hours for it on WhatsApp.':'You are on top of things.');
+  return '<p><b>How you are doing</b></p>'+
+   '<div class="as__b"><span>Earned this month</span><b>'+P(e1)+(pc==null?'':' <small style="color:'+(pc>=0?'#3f7d5a':'#b3402a')+'">'+(pc>=0?'+':'')+pc+'%</small>')+'</b></div>'+
+   '<div class="as__b"><span>Last month</span><b>'+P(e0)+'</b></div>'+
+   '<div class="as__b"><span>Sessions this month</span><b>'+cur.length+'</b></div>'+
+   '<div class="as__b"><span>Average per session</span><b>'+(fin?P(e1/fin):'n/a')+'</b></div>'+
+   '<div class="as__b"><span>Repeat bookings</span><b>'+(cur.length?Math.round(100*rep/cur.length):0)+'%</b></div>'+
+   '<div class="as__b"><span>Coming up</span><b>'+upc+'</b></div>'+
+   (top?'<div class="as__b"><span>Best seller</span><b>'+esc(top)+'</b></div>':'')+
+   (Math.max.apply(null,wd)>0?'<div class="as__b"><span>Busiest day</span><b>'+WDN[bi]+'</b></div>':'')+
+   '<p style="margin-top:8px">'+tip+'</p>'+chips([['top clients','Top clients'],['top treatments','Top treatments'],['busiest day','Busy days']]);
+}
+function moneyAns(t,r){
+  var set=bookings.filter(function(b){return okB(b)&&inR(b,r)}),ea=set.filter(earnedB),ex=set.filter(function(b){return !earnedB(b)&&(b.status==='confirmed'||b.status==='new')&&new Date(b.ends_at)>=new Date()});
+  var se=sumB(ea),sx=sumB(ex);
+  return '<p><b>Money '+r.n+'</b></p><div class="as__b"><span>Earned ('+ea.length+' session'+(ea.length===1?'':'s')+')</span><b>'+P(se)+'</b></div>'+(ex.length?'<div class="as__b"><span>Still to come ('+ex.length+')</span><b>'+P(sx)+'</b></div><div class="as__b"><span>Total if all happen</span><b>'+P(se+sx)+'</b></div>':'')+'<small>Based on your booking prices.</small>';
+}
+function topClients(){
+  var l=clientsOf().sort(function(a,b){return b.t-a.t}).slice(0,6);if(!l.length)return 'No clients yet.';
+  return '<p><b>Top clients</b></p>'+l.map(function(c,i){return '<div class="as__b"><span><b>'+(i+1)+'. '+esc(c.name)+'</b><br><small>'+c.n+' visit'+(c.n===1?'':'s')+', last '+sd(c.last)+'</small></span><b>'+P(c.t)+'</b></div>'}).join('')+'<small>Over the bookings loaded (last 60 days).</small>';
+}
+function topTreat(){
+  var m={};bookings.filter(okB).forEach(function(b){var x=m[b.service]=m[b.service]||{n:0,t:0};x.n++;x.t+=(+b.total||0)});
+  var l=Object.keys(m).sort(function(a,b){return m[b].n-m[a].n||m[b].t-m[a].t}).slice(0,6);if(!l.length)return 'No bookings yet.';
+  return '<p><b>Top treatments</b></p>'+l.map(function(k,i){return '<div class="as__b"><span><b>'+(i+1)+'. '+esc(k)+'</b></span><b>'+m[k].n+'x · '+P(m[k].t)+'</b></div>'}).join('');
+}
+function busyDays(){
+  var wd=[0,0,0,0,0,0,0],hr={};bookings.filter(okB).forEach(function(b){wd[new Date(dayKey(b.starts_at)+'T12:00:00Z').getUTCDay()]++;var h=fmtTime(b.starts_at).slice(0,2);hr[h]=(hr[h]||0)+1});
+  var mx=Math.max.apply(null,wd.concat([1])),order=[1,2,3,4,5,6,0],ph=Object.keys(hr).sort(function(a,b){return hr[b]-hr[a]})[0];
+  return '<p><b>Which days are busy</b></p>'+order.map(function(i){return '<div class="as__b"><span>'+WDN[i]+'</span><span style="flex:1;margin:0 10px;height:8px;border-radius:4px;background:rgba(120,120,120,.18);overflow:hidden"><i style="display:block;height:100%;width:'+Math.round(100*wd[i]/mx)+'%;background:var(--accent)"></i></span><b>'+wd[i]+'</b></div>'}).join('')+(ph?'<small>Most sessions start around '+ph+':00.</small>':'');
+}
+var FEEL=[['phakalane',50],['tlokweng',50],['mokolodi',70],['mogoditshane',70]];
+function travelAns(){
+  var l=live().filter(function(b){return new Date(b.ends_at)>new Date()&&b.area&&!/studio/i.test(b.setting||'')}).map(function(b){var a=String(b.area).toLowerCase(),f=0;FEEL.forEach(function(x){if(a.indexOf(x[0])>-1)f=x[1]});return {b:b,f:f}}).filter(function(x){return x.f>0});
+  if(!l.length)return 'No upcoming visits outside the central area.';
+  return '<p><b>Visits with a travel fee ('+l.length+')</b></p>'+l.map(function(x){return '<div class="as__b"><span><b>'+fmtTime(x.b.starts_at)+'</b> '+esc(x.b.customer_name)+'<br><small>'+dayLabel(dayKey(x.b.starts_at))+' · '+esc(x.b.area)+'</small></span><b>+P'+x.f+'</b></div>'}).join('');
+}
+function enqAns(){
+  var nv=vouchers.filter(function(v){return v.status==='new'||v.status==='paid'}),nr=reviews.filter(function(x){return !x.approved});
+  return '<p><b>Enquiries</b></p><div class="as__b"><span>Voucher and package requests needing action</span><b>'+nv.length+'</b></div><div class="as__b"><span>Reviews waiting to be shown</span><b>'+nr.length+'</b></div>'+chips([['open vouchers','Open vouchers'],['open reviews','Open reviews']]);
+}
+function undoAns(){
+  if(!lastUndo||!lastUndo.s.length)return 'Nothing to undo.';
+  var u=lastUndo;lastUndo=null;
+  Promise.all(u.s.map(function(x){return api('bookings?id=eq.'+x[0].id,{method:'PATCH',body:{status:x[1]}}).then(function(){x[0].status=x[1]})})).then(function(){render();asSay('Undone. '+u.s.length+' booking'+(u.s.length>1?'s are':' is')+' back to '+u.s[0][1]+'.')}).catch(function(){asSay('Could not undo. Check Needs action.')});
+  return 'Undoing...';
+}
+function bookAns(raw){
+  var t=raw.toLowerCase().replace(/^(?:book|add booking|new booking|create booking|schedule|add)\s+(?:a\s+|an\s+|for\s+)?/,''),pm=t.match(/(\+?\d[\d ]{6,14}\d)/),phone=pm?pm[1].replace(/\s+/g,''):'';
+  if(pm)t=t.replace(pm[1],' ');
+  var dm=t.match(/\b(60|90|120)\s*(?:min|mins|minutes|m)?\b/),dur=dm?+dm[1]:60;if(dm)t=t.replace(dm[0],' ');
+  var day=parseDay(t)||keyPlus(0),ck=parseClock(t);
+  if(!ck)return 'What time? Example: book Neo tomorrow 3pm full body massage.';
+  var setg=/hotel|lodge/.test(t)?'Hotel / Lodge':/office/.test(t)?'Office':/studio/.test(t)?'Private studio':'Home';
+  var best=null,bs=0;CATALOG.forEach(function(c){var sc=0;c[0].toLowerCase().replace(/[^a-z ]/g,' ').split(' ').filter(function(w){return w.length>3}).forEach(function(w){if(t.indexOf(w)>-1)sc++});if(sc>bs){bs=sc;best=c}});
+  if(!best)return 'Which treatment? Try: full body, deep tissue, swedish, hot stone, facial, manicure.'+chips(CATALOG.slice(0,5).map(function(c){return [raw+' '+c[0].split(' ')[0].toLowerCase(),c[0]]}));
+  var words=t.replace(/\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun|at|on|for|a|an|the|am|pm|min|mins|minutes|home|hotel|lodge|office|studio|private|visit|session|booking|and)\b/g,' ').replace(/\d{1,2}(:\d{2})?/g,' ');
+  best[0].toLowerCase().split(/[^a-z]+/).forEach(function(w){if(w.length>2)words=words.replace(new RegExp('\\b'+w+'\\b','g'),' ')});
+  var nm=words.replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim(),cl=null;
+  if(nm){var f=findClients(nm);if(!f.length&&nm.indexOf(' ')>-1)f=findClients(nm.split(' ')[0]);if(f.length===1)cl=f[0];else if(f.length>1)return 'That matches '+f.length+' clients: '+f.slice(0,4).map(function(c){return esc(c.name)}).join(', ')+'. Add the phone number to be exact.'}
+  if(pm&&!cl){var fp=findClients(phone);if(fp.length===1)cl=fp[0]}
+  var name=cl?cl.name:nm.replace(/\b\w/g,function(c){return c.toUpperCase()}),ph=cl?cl.phone:phone;
+  if(!name)return 'Who is it for? Example: book Neo tomorrow 3pm full body massage.';
+  if(!ph)return 'I do not have a phone number for <b>'+esc(name)+'</b>. Add it, e.g. book '+esc(name.toLowerCase())+' 71234567 '+esc(raw.replace(/^\S+\s+/,'').replace(new RegExp(name,'i'),'').trim())+'.';
+  var idx=dur===60?1:dur===90?2:3,price=+best[idx]||+best[1],st0=new Date(day+'T'+ck+':00+02:00'),en=new Date(st0.getTime()+dur*6e4);
+  if(ck<'08:00'||en.getTime()>new Date(day+'T22:00:00+02:00').getTime())return 'We work 08:00 to 22:00, and the session must end by 22:00.';
+  if(st0<new Date())return 'That time has already passed.';
+  var clash=live().filter(function(o){return new Date(o.starts_at)<en&&new Date(o.ends_at)>st0}).length>=((settings&&settings.therapists)||1),blk=blocks.some(function(o){return new Date(o.starts_at)<en&&new Date(o.ends_at)>st0});
+  var row={ref:'WH-'+Date.now().toString(36).toUpperCase().slice(-6),status:'confirmed',category:best[4]||'',service:best[0],duration_min:dur,starts_at:st0.toISOString(),ends_at:en.toISOString(),setting:setg,area:/studio/.test(setg.toLowerCase())?'':(cl&&cl.list[0]&&cl.list[0].area)||'Gaborone CBD · Masa · Hilton · Avani',address:'',customer_name:name,customer_phone:ph,email:null,accepted_terms:true,total:price};
+  pendingAct=function(){api('bookings',{method:'POST',body:row,prefer:'return=representation'}).then(function(r){var b=(r&&r[0])||row;bookings.push(b);if(known)known[b.id]=1;render();asSay('Booked <b>'+esc(name)+'</b> for '+whenText(st0)+'. <a class="as__a" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(ph)+'?text='+encodeURIComponent('Hi '+name.split(' ')[0]+', your Wealthy Health session is booked for '+st0.toLocaleString('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' ('+best[0]+'). See you then.')+'">Tell them on WhatsApp</a>')}).catch(function(){asSay('Could not save the booking. Try again.')});return 'Saving...'};
+  return 'Book <b>'+esc(name)+'</b>?<div class="as__b"><span>'+esc(best[0])+', '+dur+' min</span><b>'+P(price)+'</b></div><div class="as__b"><span>'+whenText(st0)+'</span><em>'+esc(setg)+'</em></div>'+((clash||blk)?'<p style="color:#b3402a"><b>Warning:</b> '+(blk?'that time is blocked.':'that time clashes with another booking.')+'</p>':'')+'<div class="as__y"><button data-q="yes">Yes, book it</button><button data-q="no">No</button></div>';
+}
+function advanced(t,raw){
+  var m,wo=window.WH||{};
+  if(/^(insights?|how am i doing|how is (the )?business|business (summary|health|overview)|performance|stats|statistics|analytics|report)$/.test(t)||/\b(vs|versus|compared? (to|with))\b.*\b(last|previous)\b/.test(t)&&/month|week/.test(t))return insights();
+  if(/^(top|best|biggest|vip|favou?rite|most valuable|loyal)\s+(clients?|customers?)$/.test(t)||/who spends (the )?most|best customers?/.test(t))return topClients();
+  if(/^(top|best|most popular|popular|best.?sell(er|ers|ing))\s*(treatments?|services?|massages?)?$/.test(t)||/best.?sell|what sells|most booked/.test(t))return topTreat();
+  if(/\b(busiest|quietest|busy days?|quiet days?|when (am i|are we) (busy|busiest)|which days)\b/.test(t))return busyDays();
+  if(/^(travel|travel fees?|travel quotes?|quotes?|outside (the )?area|out of area|far visits?)$/.test(t))return travelAns();
+  if(/^(enquir(y|ies)|inquir(y|ies)|requests summary)$/.test(t)||/(vouchers?|reviews?).*(waiting|pending|how many)|how many (vouchers?|reviews?)/.test(t))return enqAns();
+  if(/^undo$|^undo (that|last)$/.test(t))return undoAns();
+  if(/^(?:book|add booking|new booking|create booking|schedule)\b/.test(t)&&t.split(' ').length>1)return bookAns(raw);
+  if(/\b(earn|earnings|revenue|income|sales|takings|made|how much)\b/.test(t)&&!/\b(book|reminder)\b/.test(t)){var r=rngOf(t);if(r&&!/^(today)$/.test(r.n))return moneyAns(t,r)}
+  if((m=t.match(/^cancel\s+(.+)$/))){
+    var pool=live().filter(function(b){return new Date(b.ends_at)>new Date()}),sel=pickByName(m[1].replace(/\b(session|appointment|booking)\b/g,'').trim(),pool);
+    if(!sel.length)return 'I could not find an upcoming booking for "'+esc(m[1])+'".';
+    if(sel.length>3)return 'That matches '+sel.length+' bookings. Add more of the name.'+sel.slice(0,5).map(bkLine).join('');
+    pendingAct=function(){lastUndo={s:sel.map(function(b){return [b,b.status]})};Promise.all(sel.map(function(b){return api('bookings?id=eq.'+b.id,{method:'PATCH',body:{status:'cancelled'}}).then(function(){b.status='cancelled'})})).then(function(){render();asSay('Cancelled '+sel.length+' booking'+(sel.length>1?'s':'')+'. Type <b>undo</b> to bring back.'+sel.map(function(b){return '<br><a class="as__a" target="_blank" rel="noopener" href="'+waLink(b)+'">Tell '+esc(b.customer_name.split(' ')[0])+'</a>'}).join(''))}).catch(function(){asSay('Could not cancel. Try again.')});return 'Working on it...'};
+    return 'Cancel '+sel.length+' booking'+(sel.length>1?'s':'')+'?'+sel.map(bkLine).join('')+'<div class="as__y"><button data-q="yes">Yes, cancel</button><button data-q="no">No</button></div>';
+  }
+  if((m=t.match(/^(message|whatsapp|text|msg|wa|call|phone|ring)\s+(.+)$/))){
+    var isCall=/^(call|phone|ring)$/.test(m[1]),f=findClients(m[2]);
+    if(!f.length)return 'I could not find a client called "'+esc(m[2])+'".';
+    return '<p><b>'+(isCall?'Call':'Message')+'</b></p>'+f.slice(0,4).map(function(c){return '<div class="as__b"><span><b>'+esc(c.name)+'</b><br><small>'+esc(c.phone)+'</small></span><a class="as__a" '+(isCall?'':'target="_blank" rel="noopener" ')+'href="'+(isCall?'tel:'+esc(String(c.phone).replace(/[^\d+]/g,'')):'https://wa.me/'+waNumber(c.phone))+'">'+(isCall?'Call now':'Open WhatsApp')+'</a></div>'}).join('');
+  }
+  if((m=t.match(/^(?:open|go to|show|take me to|view)\s+(overview|dashboard|bookings|clients|treatments|revenue|travel(?: (?:&|and) quotes)?|enquiries)$/))&&wo.nav){
+    var pg={dashboard:'overview'}[m[1]]||m[1].replace(/ .*/,'');wo.nav(pg);return 'Opened '+pg+'.';
+  }
+  if(/^(export|download)( report| csv)?$/.test(t)&&wo.exportCsv){wo.exportCsv();return 'Downloading this month\'s report.'}
+  if(/^(thanks?|thank you|cheers|great|nice)\b/.test(t))return 'Anytime.';
+  return undefined;
+}
+function fallback(t){
+  var f=t.length>=3&&t.length<=32?findClients(t):[];
+  if(f.length){
+    var c=f[0],nx=c.list.filter(function(b){return live().indexOf(b)>-1&&new Date(b.ends_at)>new Date()}).sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)})[0];
+    return '<p><b>'+esc(c.name)+'</b>'+(f.length>1?' (+'+(f.length-1)+' more match)':'')+'</p><div class="as__b"><span>Visits</span><b>'+c.n+'</b></div><div class="as__b"><span>Spent</span><b>'+P(c.t)+'</b></div><div class="as__b"><span>Last visit</span><b>'+sd(c.last)+'</b></div>'+(nx?'<div class="as__b"><span>Next</span><b>'+whenText(new Date(nx.starts_at))+'</b></div>':'')+
+      chips([['message '+c.name,'WhatsApp'],['call '+c.name,'Call'],['history for '+c.name,'History'],['book '+c.name.toLowerCase()+' tomorrow 3pm full body','Book again']]);
+  }
+  var words=t.split(' ').filter(function(w){return w.length>2}),SUG=[['insights','insights'],['top clients','top clients'],['top treatments','top treatments'],['busiest day','busiest day'],['earnings last month','earnings last month'],['free time tomorrow','free time tomorrow'],['needs action','needs action'],['today','today'],['who needs a reminder','reminders due'],['travel','travel fees'],['enquiries','enquiries'],['undo','undo']];
+  var sc=SUG.map(function(s){var n=0;words.forEach(function(w){if(s[0].indexOf(w.slice(0,4))>-1)n++});return [n,s]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,3).map(function(x){return x[1]});
+  return 'I did not catch that.'+(sc.length?' Did you mean:'+chips(sc):' Try one of these:'+chips([['insights','Insights'],['today','Today'],['needs action','Needs action'],['help','Help']]));
+}
+
+function greetMsg(){var hr=+new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',hour12:false}).slice(0,2),n=byDay(keyPlus(0)).length,w=bookings.filter(function(b){return b.status==='new'}).length;
+  return (hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'. '+(n?n+' session'+(n>1?'s':'')+' today':'No sessions today')+(w?', '+w+' request'+(w>1?'s':'')+' waiting':'')+'.<br><small>Try <b>insights</b>, <b>book Neo tomorrow 3pm full body</b>, or type <b>help</b>.</small>'+chips([['insights','Insights'],['today','Today'],['needs action','Needs action']])}
+var HELP='<p><b>Things you can ask</b></p><ul><li>brief me</li><li>free time tomorrow, who is coming friday</li><li>move Neo to friday 3pm</li><li>Neo done, finish all past</li><li>history for Neo, who has not booked in a while</li><li>today, tomorrow, this week, needs action, next</li><li>find Neo</li><li>who needs a reminder</li><li>earnings this week, earnings this month</li><li>confirm all, confirm Neo, decline Neo</li><li>remind me at 5pm to call Neo</li><li>remind me in 30 minutes to check payments</li><li>my reminders, clear reminders</li><li>block tomorrow 14:00 to 16:00 lunch</li><li>sort by newest, sort by name, sort by time</li><li>open reviews, open vouchers, open settings</li><li>insights, how am I doing</li><li>top clients, top treatments, busiest day</li><li>earnings last month, earnings this week</li><li>book Neo tomorrow 3pm full body massage</li><li>cancel Neo, undo</li><li>message Neo, call Neo, or just a client name</li><li>travel, enquiries, open bookings, open clients, export</li></ul>';
 function handle(raw){
   var t=raw.toLowerCase().replace(/[?!.]+$/,'').replace(/\s+/g,' ').trim(),m;
   if(pendingAct){
@@ -1168,6 +1390,7 @@ function handle(raw){
   }
   /* ---- more commands ---- */
   t=t.replace(/\b(tmrw|tmr|tomorow|tommorow|2moro)\b/g,'tomorrow').replace(/\bwho'?s\b/g,'who is').replace(/\bwhat'?s\b/g,'what is');
+  var adv=advanced(t,raw);if(adv!==undefined)return adv;
   if(/^(brief( me)?|briefing|daily summary|summary|catch me up|good morning|morning)$/.test(t)){
     var td=byDay(keyPlus(0)),tm2=byDay(keyPlus(1)),wt=bookings.filter(function(b){return b.status==='new'}),
         dueR=bookings.filter(function(b){var s=new Date(b.starts_at).getTime();return b.status==='confirmed'&&!b.reminded_at&&s>Date.now()&&s<Date.now()+36*36e5}),
@@ -1195,6 +1418,7 @@ function handle(raw){
     var dsel=isAll?cp.filter(function(b){return new Date(b.ends_at).getTime()<now2}):pickByName(who,cp);
     if(!dsel.length)return isAll?'No finished confirmed sessions to close.':'I could not find a confirmed session for "'+esc(who)+'" that has started.';
     pendingAct=function(){
+      lastUndo={s:dsel.map(function(b){return [b,b.status]})};
       Promise.all(dsel.map(function(b){return api('bookings?id=eq.'+b.id,{method:'PATCH',body:{status:'done'}}).then(function(){b.status='done'})}))
         .then(function(){render();asSay('Marked '+dsel.length+' session'+(dsel.length>1?'s':'')+' as done.')}).catch(function(){asSay('Some updates failed.')});
       return 'Working on it...';
@@ -1255,6 +1479,7 @@ function handle(raw){
     var sel=/^(all|everything|all bookings|all requests)?$/.test(rest)?pool:pickByName(rest,pool);
     if(!sel.length)return pool.length?'I could not find a waiting request for that name. Waiting: '+pool.map(function(b){return esc(b.customer_name)}).join(', ')+'.':'There is nothing waiting for action.';
     pendingAct=function(){
+      lastUndo={s:sel.map(function(b){return [b,b.status]})};
       Promise.all(sel.map(function(b){return api('bookings?id=eq.'+b.id,{method:'PATCH',body:{status:st}}).then(function(){b.status=st;delete fresh[b.id]})}))
         .then(function(){render();asSay((ok?'Confirmed ':'Declined ')+sel.length+' booking'+(sel.length>1?'s':'')+'.'+(ok?' Open Upcoming and tap Tell customer to message each person.':''))}).catch(function(){asSay('Some updates failed. Check Needs action.')});
       return 'Working on it...';
@@ -1283,7 +1508,7 @@ function handle(raw){
     return r.length?bkList(r.slice(0,12),'Matches for '+esc(q)):'No bookings found for "'+esc(q)+'".';
   }
   var gk=parseDay(t);if(gk)return bkList(byDay(gk),dayLabel(gk));
-  return 'I did not understand that. Type <b>help</b> to see what I can do.';
+  return fallback(t);
 }
 function plain(h){var d=document.createElement('div');d.innerHTML=h.replace(/<\/(p|div|li)>/g,'. </$1>');return d.textContent.replace(/\s+/g,' ').replace(/\bP(\d+)/g,'$1 pula').trim()}
 var voiceOn=false,SR=window.SpeechRecognition||window.webkitSpeechRecognition,recog=null,listening=false;
@@ -1300,7 +1525,7 @@ function runAs(q){
 }
 (function(){
   var open=$('#asOpen'),pan=$('#asPanel'),form=$('#asForm'),inp=$('#asIn');
-  function set(o){pan.hidden=!o;open.hidden=o;if(o){if(!$('#asLog').children.length)asSay('Hi. Ask for <b>today</b>, <b>needs action</b>, set a reminder, or type <b>help</b>.');setTimeout(function(){inp.focus()},50)}}
+  function set(o){pan.hidden=!o;open.hidden=o;if(o){if(!$('#asLog').children.length)asSay(greetMsg());setTimeout(function(){inp.focus()},50)}}
   open.addEventListener('click',function(){set(true)});$('#asClose').addEventListener('click',function(){set(false)});
 
   /* voice */
@@ -1449,10 +1674,10 @@ else{var sv=loadSaved();if(sv){session=sv;enter()}}
 var W=window.WH;if(!W)return;
 var TZ='Africa/Gaborone',OWNER='Kebaitse Basima';
 var CATS=[
- {id:'massage',name:'Massage',line:'Pressure, pace and focus, shaped around your body.',items:[['Full Body Massage',480],['Deep Tissue Release',550],['Swedish Relaxation',450],['Hot Stone Therapy',600],['Back, Neck & Shoulder Relief',420],['Botanical Aromatherapy Massage',520],['Restorative Foot Reflexology',400]]},
- {id:'mobile',name:'Mobile spa',line:'We bring the table, linens, oils and music to you.',items:[['Professional Massage at Home',520],['In-Office Wellness Experience',550],['Hotel & Lodge Suite Ritual',580],['Couples Side-by-Side Home Spa',980],['Executive Evening Sleep Ritual',560]]},
- {id:'beauty',name:'Beauty',line:'Facials, nails and waxing with gentle products.',items:[['Personalised Botanical Facial',460],['Luxury Manicure & Pedicure Duo',420],['Gentle Waxing & Skin Soothing',350],['Facial & Scalp Glow Ritual',500]]},
- {id:'body',name:'Body wellness',line:'Polish, sculpt and restore. Circulation up, tension down.',items:[['Kalahari Salt & Oil Body Polish',540],['Sculpting & Lymphatic Body Contouring',620],['Full Body Rejuvenation Wrap & Massage',650]]}
+ {id:'massage',name:'Massage',line:'Pressure, pace and focus, shaped around your body.',items:[['Full Body Massage',480,650,850],['Deep Tissue Release',550,760,980],['Swedish Relaxation',450,620,820],['Hot Stone Therapy',600,820,1050],['Back, Neck & Shoulder Relief',420,590,780],['Botanical Aromatherapy Massage',520,720,920],['Restorative Foot Reflexology',400,560,740]]},
+ {id:'mobile',name:'Mobile spa',line:'We bring the table, linens, oils and music to you.',items:[['Professional Massage at Home',520,720,940],['In-Office Wellness Experience',550,750,960],['Hotel & Lodge Suite Ritual',580,790,1020],['Couples Side-by-Side Home Spa',980,1350,1720],['Executive Evening Sleep Ritual',560,770,980]]},
+ {id:'beauty',name:'Beauty',line:'Facials, nails and waxing with gentle products.',items:[['Personalised Botanical Facial',460,640,820],['Luxury Manicure & Pedicure Duo',420,580,750],['Gentle Waxing & Skin Soothing',350,490,650],['Facial & Scalp Glow Ritual',500,690,880]]},
+ {id:'body',name:'Body wellness',line:'Polish, sculpt and restore. Circulation up, tension down.',items:[['Kalahari Salt & Oil Body Polish',540,740,950],['Sculpting & Lymphatic Body Contouring',620,840,1080],['Full Body Rejuvenation Wrap & Massage',650,880,1120]]}
 ];
 var AREAS=['Gaborone CBD · Masa · Hilton · Avani','Phakalane & Golf Estate','Extension 9 / 11','The Village · Riverwalk','Block 6 / 8 / 10','Broadhurst · Maruapula','Tlokweng','Mokolodi & Lodges','Mogoditshane · Gaborone North'];
 var FEES=[['Phakalane',50],['Tlokweng',50],['Mokolodi',70],['Mogoditshane',70]];
@@ -1481,6 +1706,7 @@ var IC={
  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',up:'<path d="M7 17L17 7M9 7h8v8"/>',dn:'<path d="M7 7l10 10M17 9v8H9"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
  out:'<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
  lotus:'<path d="M12 20c-4 0-7-2-8-6 3 0 5.200 1 6.400 3M12 20c4 0 7-2 8-6-3 0-5.200 1-6.400 3M12 20c-2.500-2-3-5-3-8 0-2.500 1.400-4.500 3-6 1.600 1.500 3 3.500 3 6 0 3-.500 6-3 8z"/>'
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
@@ -1533,11 +1759,11 @@ function build(){
   '<h6>Manage</h6><button type="button" data-l="rev" id="nv-rev">'+ic('star')+'Reviews<em></em></button><button type="button" data-l="gv" id="nv-gv">'+ic('wallet')+'Vouchers<em></em></button><button type="button" data-l="qs" id="nv-qs">'+ic('chat')+'Questions<em></em></button><button type="button" data-l="off" id="nv-off">'+ic('clock')+'Time off<em></em></button><button type="button" data-l="set" id="nv-set">'+ic('dots')+'Settings<em></em></button><button type="button" data-do="assistant">'+ic('spark')+'Assistant</button></nav>'+
   '<div class="sx-grow">'+ic('spark')+'<b>Your mobile spa is growing</b><p>Keep bookings, clients and travel plans in one calm place.</p><button type="button" data-p="revenue">See your progress '+ic('arrow')+'</button></div>'+
   '<div class="sx-user"><span class="a">KB</span><span><b>'+esc(OWNER)+'</b><small>Owner</small></span><button type="button" id="sxMenu" aria-label="Account menu">'+ic('dots')+'</button></div></aside>'+
-  '<div class="sx-main">'+glyphs()+'<header class="sx-top"><div class="sx-crumb"><span>Workspace</span>'+ic('right')+'<b id="sxCrumb">Overview</b></div>'+
+  '<div class="sx-main">'+glyphs()+'<header class="sx-top"><button class="sx-ic sx-mb" id="sxMb" type="button" aria-label="Open menu">'+ic('menu')+'</button><div class="sx-crumb"><span>Workspace</span>'+ic('right')+'<b id="sxCrumb">Overview</b></div>'+
   '<label class="sx-search">'+ic('search')+'<input id="sxQ" type="search" placeholder="Search bookings or clients..." autocomplete="off" aria-label="Search bookings or clients" /><kbd>Ctrl K</kbd></label>'+
   '<button class="sx-ic" id="sxBell" type="button" aria-label="Requests">'+ic('bell')+'</button><button class="sx-ic" id="sxTheme" type="button" aria-label="Switch theme"></button><span class="sx-date" id="sxDate"></span></header>'+
   '<div class="sx-body" id="sxBody"><div id="sxPage"></div><div id="sxLegacy" hidden></div></div></div>'+
-  '<div class="sx-scrim" id="sxScrim"></div><aside class="sx-dr" id="sxDr" aria-hidden="true"></aside><div class="sx-md" id="sxMd"></div>';
+  '<nav class="sx-bn" aria-label="Main"><button type="button" data-p="overview">'+ic('grid')+'<span>Home</span></button><button type="button" data-p="bookings">'+ic('cal')+'<span>Bookings</span><i id="bnDot"></i></button><button type="button" data-p="clients">'+ic('users')+'<span>Clients</span></button><button type="button" data-p="treatments">'+ic('clip')+'<span>Treatments</span></button><button type="button" data-menu="1">'+ic('dots')+'<span>More</span></button></nav><button class="sx-fab" id="sxFab" type="button" aria-label="Open assistant">'+ic('spark')+'</button><div class="sx-scrim" id="sxScrim"></div><aside class="sx-dr" id="sxDr" aria-hidden="true"></aside><div class="sx-md" id="sxMd"></div>';
 }
 
 /* ---------- derived data ---------- */
@@ -1704,6 +1930,7 @@ function paint(){
     $$('[data-cu]',pg).forEach(function(n){if(still)return;var to=+n.dataset.cu,f=n.dataset.fm,t0=performance.now();(function s(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3),v=Math.round(to*e);n.textContent=f==='m'?money(v):v;if(p<1)requestAnimationFrame(s)})(t0)});
     wireChart();body.scrollTop=top;var sy=$('#sxSys');if(sy){var off=!$('#live').hidden;sy.className=off?'off':'';sy.nextSibling.textContent=off?'Offline, retrying':'All systems operational'}}
   $$('.sx-nav button').forEach(function(b){b.classList.toggle('on',st.legacy?b.dataset.l===st.legacy:b.dataset.p===st.page)});
+  $$('.sx-bn button[data-p]').forEach(function(b){b.classList.toggle('on',!st.legacy&&b.dataset.p===st.page)});var mb=$('.sx-bn [data-menu]');if(mb)mb.classList.toggle('on',!!st.legacy||['revenue','travel','enquiries'].indexOf(st.page)>-1);var bd=$('#bnDot');if(bd)bd.style.display=C.need.length?'block':'none';
   $('#sxCrumb').textContent=st.legacy?LEG[st.legacy]:TITLES[st.page];
   setBadge('bookings',C.upc.length,0);setBadge('travel',travelList().length,0);
   var d=C.d,nv=(d.vouchers||[]).filter(function(v){return v.status==='new'||v.status==='paid'}).length,nr=(d.reviews||[]).filter(function(x){return !x.approved}).length;
@@ -1721,7 +1948,8 @@ function go(p,opts){
 function legacy(t){st.legacy=t;st.legacyMoved=true;closeAll();W.go(t);paint();$('#sxBody').scrollTop=0}
 
 /* ---------- drawer ---------- */
-function closeAll(){st.open=null;$('#sxDr').classList.remove('on');$('#sxScrim').classList.remove('on');$('#sxMd').classList.remove('on');$$('.sx-pop').forEach(function(p){p.remove()})}
+function openSide(){$('.sx-side').classList.add('open');$('#sxScrim').classList.add('on')}
+function closeAll(){$('.sx-side').classList.remove('open');st.open=null;$('#sxDr').classList.remove('on');$('#sxScrim').classList.remove('on');$('#sxMd').classList.remove('on');$$('.sx-pop').forEach(function(p){p.remove()})}
 function drawer(id,keep){
   var b=C.bs.filter(function(x){return String(x.id)===String(id)})[0];if(!b){closeAll();return}
   st.open=id;var dr=$('#sxDr'),k=pkey(b.customer_phone),hist=(C.cl[k]?C.cl[k].list:[]).slice().sort(function(a,b){return new Date(b.starts_at)-new Date(a.starts_at)});
@@ -1739,7 +1967,7 @@ function drawer(id,keep){
 
 /* ---------- new booking ---------- */
 function newBooking(){
-  var opts=CATS.map(function(c){return '<optgroup label="'+c.name+'">'+c.items.map(function(i){return '<option value="'+esc(c.name+'|'+i[0]+'|'+i[1])+'">'+esc(i[0])+'</option>'}).join('')+'</optgroup>'}).join('');
+  var opts=CATS.map(function(c){return '<optgroup label="'+c.name+'">'+c.items.map(function(i){return '<option value="'+esc(c.name+'|'+i[0]+'|'+i[1]+'|'+i[2]+'|'+i[3])+'">'+esc(i[0])+'</option>'}).join('')+'</optgroup>'}).join('');
   var md=$('#sxMd');md.innerHTML='<form id="sxNf" novalidate><h2>New booking</h2><p style="color:var(--s-mut);font-size:14px">Add a client you booked by phone or WhatsApp. It is saved as confirmed.</p><div class="g">'+
    '<div class="w"><label for="nName">Client name</label><input id="nName" required maxlength="80" /></div><div><label for="nPhone">Phone</label><input id="nPhone" type="tel" required placeholder="7X XXX XXX" /></div><div><label for="nMail">Email (optional)</label><input id="nMail" type="email" /></div>'+
    '<div class="w"><label for="nSvc">Treatment</label><select id="nSvc">'+opts+'</select></div><div><label for="nDur">Duration</label><select id="nDur"><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></div><div><label for="nPrice">Price (P)</label><input id="nPrice" type="number" min="0" step="10" /></div>'+
@@ -1747,7 +1975,7 @@ function newBooking(){
    '<div><label for="nSet">Where</label><select id="nSet">'+SETS.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div><div><label for="nArea">Area</label><select id="nArea">'+AREAS.map(function(a){return '<option>'+esc(a)+'</option>'}).join('')+'</select></div><div class="w"><label for="nAddr">Address / notes (optional)</label><input id="nAddr" maxlength="200" /></div></div>'+
    '<p class="e" id="nErr" role="alert"></p><div class="f"><button type="button" class="sx-btn" data-x="1">Cancel</button><button class="sx-btn p" type="submit" id="nGo">Save booking</button></div></form>';
   md.classList.add('on');$('#sxScrim').classList.add('on');$('#nDate').value=C.t;
-  function price(){var o=$('#nSvc').value.split('|'),base=+o[2]||0,dur=+$('#nDur').value;$('#nPrice').value=Math.round(base*(dur===60?1:dur===90?1.35:1.75)/10)*10}
+  function price(){var o=$('#nSvc').value.split('|'),dur=+$('#nDur').value;$('#nPrice').value=+o[dur===60?2:dur===90?3:4]||0}
   price();$('#nSvc').onchange=price;$('#nDur').onchange=price;$('#nSet').onchange=function(){$('#nArea').disabled=/studio/i.test(this.value)};
   $('#nName').focus();
   $('#sxNf').onsubmit=function(e){e.preventDefault();var err=$('#nErr');err.textContent='';
@@ -1789,6 +2017,8 @@ function menu(a){
 function bind(){
   el.addEventListener('click',function(e){
     var t=e.target,b;
+    if((b=t.closest('#sxMb,[data-menu]'))){openSide();return}
+    if(t.closest('#sxFab')){$('#asOpen').click();return}
     if((b=t.closest('[data-x]'))){closeAll();return}
     if((b=t.closest('[data-new]'))){newBooking();return}
     if((b=t.closest('[data-exp]'))){exportCsv();return}
@@ -1812,11 +2042,12 @@ function bind(){
   q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){st.q=q.value;if(st.legacy||(st.page!=='bookings'&&st.page!=='clients'&&st.page!=='travel')){if(st.q){go('bookings',{flt:'all',q:st.q})}}else{st.painted={};paint()}},180)});
   document.addEventListener('keydown',function(e){if(!document.documentElement.classList.contains('studio'))return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();q.focus();q.select()}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='j'){e.preventDefault();var pn=$('#asPanel');if(pn&&!pn.hidden)$('#asClose').click();else $('#asOpen').click()}
     if(e.key==='Escape'){if(st.open||$('#sxMd').classList.contains('on')||$('.sx-pop'))closeAll();else if(q.value){q.value='';st.q='';st.painted={};paint()}}});
 }
 
 /* ---------- mode ---------- */
-var mq=window.matchMedia('(min-width:1000px)'),main=null,appView=$('#appView');
+var mq={matches:true,addEventListener:function(){}},main=null,appView=$('#appView');
 function mode(){
   main=main||$('main',appView)||$('#sxLegacy main');
   if(mq.matches){
@@ -1827,6 +2058,7 @@ function mode(){
     if(st.legacyMoved){W.go('home');st.legacyMoved=false}
   }
 }
+W.nav=function(p){if(st.ready&&mq.matches&&PAGES[p])go(p);else W.go({overview:'home',bookings:'up',enquiries:'gv',clients:'up',treatments:'up',revenue:'home',travel:'up'}[p]||'home')};W.exportCsv=function(){calc();exportCsv()};
 W.studio={update:function(){if(st.ready&&mq.matches)paint()}};
 (mq.addEventListener?mq.addEventListener('change',mode):mq.addListener(mode));
 mode();
