@@ -628,8 +628,29 @@ html.studio.dark .sx-fab{background:var(--s-acc);color:var(--s-acct)}
 <style id="logo-css">
 .sx-logo{gap:12px;padding:22px 22px 14px}
 .sx-logo img{height:34px;width:auto;display:block;flex:none}
-.sx-logo b{font:600 13.5px/1.1 var(--sans);letter-spacing:.2em}
+.sx-logo b{font:600 12.5px/1.1 var(--sans);letter-spacing:.13em;white-space:nowrap}
 html.studio.dark .sx-logo img{filter:brightness(0) invert(.93)}
+</style>
+<style id="cal-css">
+.sx-md{grid-template-columns:minmax(0,1fr)}.sx-md .sx-cal{position:relative;width:min(480px,100%);justify-self:center;max-height:92vh;overflow:auto;background:var(--s-side);color:var(--s-fg);border:1px solid var(--s-line);border-radius:20px;padding:26px;animation:sx-pop .4s cubic-bezier(.2,.8,.2,1)}
+.sx-cal h2{font:500 30px/1.1 var(--s-serif);margin-bottom:14px}
+.sx-cal .x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}.sx-cal .x:hover{background:var(--s-card2)}
+.sx-cal .ch{display:flex;align-items:center;gap:6px;margin-bottom:12px}.sx-cal .ch b{flex:1;text-align:center;font-size:16px}
+.sx-cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;justify-items:center}
+.sx-cal .gr i{font:600 11.5px var(--sans);font-style:normal;color:var(--s-mut);padding:6px 0}
+.sx-cal .cd{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:14.5px;font-weight:500;border:2px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.sx-cal .cd:hover{background:var(--s-card2)}
+.sx-cal .cd.has{border-color:var(--s-acc);font-weight:700}
+.sx-cal .cd.aw{border-style:dashed;border-color:var(--s-warn)}
+.sx-cal .cd.td:not(.sel){background:var(--s-act)}
+.sx-cal .cd.sel{background:var(--s-acc);color:var(--s-acct);border-color:var(--s-acc);transform:scale(1.06)}
+.sx-cal .lg{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:12.5px;color:var(--s-mut)}
+.sx-cal .lg .o{width:14px;height:14px;border-radius:50%;border:2px solid var(--s-acc)}.sx-cal .lg .o.aw{border-style:dashed;border-color:var(--s-warn);margin-left:10px}
+.sx-cal h4{font-size:13px;color:var(--s-mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px}
+.sx-cal .it{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 6px;border-top:1px solid var(--s-line);text-align:left;border-radius:10px}
+.sx-cal .it:hover{background:var(--s-card2)}.sx-cal .it b{display:block;font-size:14.5px;font-weight:600}.sx-cal .it small{font-size:12.5px;color:var(--s-mut)}
+.sx-cal .ft{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--s-line)}
+@media (max-width:420px){.sx-cal .cd{width:38px;height:38px}.sx-cal{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -1890,7 +1911,7 @@ function pBookings(){
   var rows=filt(F[st.flt]||F.upcoming).sort(st.flt==='past'||st.flt==='all'?function(a,b){return order(b,a)}:order);
   var T={upcoming:'Upcoming mobile visits',today:'Today’s visits',req:'Booking requests',past:'Past bookings',all:'All bookings'}[st.flt];
   var chips=[['upcoming','Upcoming'],['today','Today'],['req','Requests'],['past','Past'],['all','All']].map(function(x){return '<button type="button" data-f="'+x[0]+'" class="'+(st.flt===x[0]?'on':'')+'">'+x[1]+'<em>'+filt(F[x[0]]).length+'</em></button>'}).join('');
-  return head('Bookings','Keep every treatment and mobile visit on track.',NB)+'<div class="sx-chips">'+chips+'</div>'+
+  return head('Bookings','Keep every treatment and mobile visit on track.','<button class="sx-btn" type="button" data-cal="1">'+ic('cal')+'See bookings in your calendar</button>'+NB)+'<div class="sx-chips">'+chips+'</div>'+
    '<section class="sx-card"><div class="sx-ch"><div><h3>'+T+'</h3><p class="sub">'+rows.length+' booking'+(rows.length===1?'':'s')+(st.q?' match your search':'')+'</p></div>'+ic('cal')+'</div>'+
    (rows.length?'<div class="sx-tw"><table class="sx-t"><thead><tr><th>Client</th><th>Treatment</th><th>Visit location</th><th>Time</th><th>Status</th></tr></thead><tbody>'+rows.slice(0,200).map(function(b,i){return '<tr data-id="'+b.id+'" style="--k:'+Math.min(i,14)+'"><td><div class="sx-cl">'+av(b.customer_name)+esc(b.customer_name)+'</div></td><td>'+esc(b.service)+'</td><td>'+esc(where(b))+'</td><td>'+when(b.starts_at)+'</td><td>'+pill(b.status)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="sx-empty"><b>Nothing here</b>'+(st.q?'No bookings match “'+esc(st.q)+'”.':'New bookings from the website appear here automatically.')+'</div>')+'</section>';
 }
@@ -1952,6 +1973,7 @@ function paint(){
   $('#sxDate').textContent=new Date().toLocaleDateString('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'});
   var dk=document.documentElement.classList.contains('dark');$('#sxTheme').innerHTML=ic(dk?'moon':'sun');
   if(st.open)drawer(st.open,true);
+  if(st.cal&&$('#sxMd').classList.contains('on')&&$('#sxMd .sx-cal'))calendar();
 }
 function go(p,opts){
   opts=opts||{};st.legacy=null;st.page=p;st.painted={};if(opts.flt)st.flt=opts.flt;
@@ -2009,6 +2031,47 @@ function exportCsv(){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='wealthy-health-'+C.ym+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);W.toast('Report downloaded');
 }
 
+/* ---------- calendar file: opens in Google, Apple or Outlook calendar ---------- */
+function exportIcs(){
+  var rows=C.bs.filter(function(b){return live(b)&&new Date(b.ends_at)>=C.now}).sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
+  if(!rows.length){W.toast('No upcoming bookings to add');return}
+  var z=function(iso){return new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+  var e=function(v){return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')};
+  var fold=function(l){var o=[];while(l.length>73){o.push(l.slice(0,73));l=' '+l.slice(73)}o.push(l);return o.join('\r\n')};
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wealthy Health//Bookings//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Wealthy Health bookings'];
+  rows.forEach(function(b){
+    var loc=[b.address,b.area].filter(Boolean).join(', ');
+    L.push('BEGIN:VEVENT','UID:'+b.ref+'-'+b.id+'@wealthy-health','DTSTAMP:'+z(new Date().toISOString()),'DTSTART:'+z(b.starts_at),'DTEND:'+z(b.ends_at),
+      'SUMMARY:'+e(b.customer_name+' · '+b.service+(b.status==='new'?' (awaiting)':'')),
+      'DESCRIPTION:'+e(where(b)+'\nPhone: '+b.customer_phone+'\nRef: '+b.ref+(b.health_notes?'\nHealth notes: '+b.health_notes:'')));
+    if(loc&&mobile(b))L.push('LOCATION:'+e(loc));
+    L.push('STATUS:'+(b.status==='new'?'TENTATIVE':'CONFIRMED'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Session soon','TRIGGER:-PT60M','END:VALARM','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='wealthy-health-bookings.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  W.toast(rows.length+' booking'+(rows.length>1?'s':'')+' ready. Open the file to add them to your calendar.');
+}
+
+/* ---------- calendar: month view, circle on days with bookings ---------- */
+function calendar(){
+  calc();var cs=st.cal||(st.cal={m:C.t.slice(0,7),d:C.t}),by={};
+  C.bs.filter(valid).forEach(function(b){var k=dKey(b.starts_at);(by[k]=by[k]||[]).push(b)});
+  var first=new Date(cs.m+'-01T12:00:00Z'),lead=(first.getUTCDay()+6)%7,dim=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate(),cells='';
+  for(var i=0;i<lead;i++)cells+='<span class="c0"></span>';
+  for(var d=1;d<=dim;d++){var k=cs.m+'-'+('0'+d).slice(-2),n=(by[k]||[]).length,aw=(by[k]||[]).some(function(b){return b.status==='new'});
+    cells+='<button type="button" data-cd="'+k+'" class="cd'+(n?' has':'')+(aw?' aw':'')+(k===C.t?' td':'')+(k===cs.d?' sel':'')+'" aria-label="'+esc(dayShort(k))+(n?', '+n+' booking'+(n>1?'s':''):', no bookings')+'">'+d+'</button>'}
+  var title=first.toLocaleDateString('en-US',{timeZone:'UTC',month:'long',year:'numeric'}),dl=(by[cs.d]||[]).slice().sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
+  var md=$('#sxMd');
+  md.innerHTML='<div class="sx-cal" role="dialog" aria-label="Bookings calendar"><button class="x" type="button" data-x="1" aria-label="Close">'+ic('x')+'</button><h2>Your calendar</h2>'+
+   '<div class="ch"><button type="button" class="sx-ic" data-cm="prev" aria-label="Previous month">'+ic('right').replace('<svg','<svg style="transform:scaleX(-1)"')+'</button><b>'+title+'</b><button type="button" class="sx-ic" data-cm="next" aria-label="Next month">'+ic('right')+'</button><button type="button" class="sx-btn sm" data-cm="today">Today</button></div>'+
+   '<div class="gr"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i>'+cells+'</div>'+
+   '<p class="lg"><span class="o"></span>Booking <span class="o aw"></span>Awaiting your answer</p>'+
+   '<h4>'+esc(dayShort(cs.d))+' · '+dl.length+' booking'+(dl.length===1?'':'s')+'</h4>'+
+   (dl.length?dl.map(function(b){return '<button type="button" class="it" data-cb="'+b.id+'">'+av(b.customer_name)+'<span><b>'+esc(b.customer_name)+'</b><small>'+t12(b.starts_at)+' · '+esc(b.service)+' · '+esc(where(b))+'</small></span>'+pill(b.status)+'</button>'}).join(''):'<div class="sx-empty" style="padding:14px 0"><b>Nothing booked</b>This day is free.</div>')+
+   '<div class="ft"><button type="button" class="sx-btn sm" data-ics="1">'+ic('dl')+'Add to my phone calendar</button><button type="button" class="sx-btn sm" data-x="1">Close</button></div></div>';
+  md.classList.add('on');$('#sxScrim').classList.add('on');
+}
+
 /* ---------- popovers ---------- */
 function pop(anchor,html,right){
   $$('.sx-pop').forEach(function(p){p.remove()});var p=document.createElement('div');p.className='sx-pop';p.innerHTML=html;el.appendChild(p);
@@ -2035,6 +2098,11 @@ function bind(){
     if((b=t.closest('[data-x]'))){closeAll();return}
     if((b=t.closest('[data-new]'))){newBooking();return}
     if((b=t.closest('[data-exp]'))){exportCsv();return}
+    if((b=t.closest('[data-ics]'))){exportIcs();return}
+    if((b=t.closest('[data-cal]'))){st.cal={m:C.t.slice(0,7),d:C.t};calendar();return}
+    if((b=t.closest('[data-cm]'))){var cm=b.dataset.cm;st.cal=st.cal||{m:C.t.slice(0,7),d:C.t};if(cm==='today')st.cal={m:C.t.slice(0,7),d:C.t};else{var q=new Date(st.cal.m+'-01T12:00:00Z');q.setUTCMonth(q.getUTCMonth()+(cm==='next'?1:-1));st.cal.m=q.toISOString().slice(0,7)}calendar();return}
+    if((b=t.closest('[data-cd]'))){st.cal.d=b.dataset.cd;st.cal.m=b.dataset.cd.slice(0,7);calendar();return}
+    if((b=t.closest('[data-cb]'))){var cid=b.dataset.cb;closeAll();drawer(cid);return}
     if((b=t.closest('[data-do]'))){var x=b.dataset.do;closeAll();if(x==='assistant')$('#asOpen').click();else if(x==='alerts')$('#alertsBtn').click();else if(x==='install')$('#installBtn').click();else if(x==='theme'){$('#themeBtn').click();setTimeout(paint,50)}else if(x==='out')$('#signout').click();return}
     if((b=t.closest('[data-a]'))){var a=b.dataset.a,id=b.dataset.id;if(a==='confirmed'||a==='done'||(a==='declined'||a==='cancelled')){W.setStatus(id,a)}return}
     if((b=t.closest('[data-rem]'))){W.api('bookings?id=eq.'+b.dataset.rem,{method:'PATCH',body:{reminded_at:new Date().toISOString()}}).catch(function(){});b.textContent='Reminded ✓';return}
