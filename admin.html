@@ -1824,7 +1824,7 @@ function wireChart(){
 }
 
 /* ---------- pages ---------- */
-function head(title,sub,acts,eyebrow){return '<div class="sx-eyebrow"><i></i>Wealthy Health admin</div><div class="sx-h"><div><h1>'+title+'</h1><p>'+sub+'</p></div><div class="sx-act">'+(acts||'')+'</div></div>'}
+function head(title,sub,acts,eyebrow){return '<div class="sx-eyebrow">Wealthy Health admin</div><div class="sx-h"><div><h1>'+title+'</h1><p>'+sub+'</p></div><div class="sx-act">'+(acts||'')+'</div></div>'}
 var NB='<button class="sx-btn p" type="button" data-new="1">'+ic('plus')+'New booking</button>';
 function greet(){var h=+new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',hour12:false}).slice(0,2);return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function topTreat(){
