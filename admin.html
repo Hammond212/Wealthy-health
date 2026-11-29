@@ -618,6 +618,13 @@ html.studio #asOpen{display:none!important}
 @media (max-width:999px){.sx-fab{display:grid;position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:24;width:50px;height:50px;border-radius:50%;place-items:center;background:var(--s-acc);color:var(--s-acct);box-shadow:0 12px 28px -8px var(--s-glow);transition:transform .25s}.sx-fab:active{transform:scale(.92)}.sx-fab svg{width:22px;height:22px}}
 @media (max-width:380px){.sx-kpi .nv{font-size:22px}.sx-h h1{font-size:30px}}
 </style>
+<style id="fab-css">
+/* assistant pill: bottom right on every screen, like the website */
+html.studio .sx-fab{display:flex!important;align-items:center;gap:10px;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:24;width:auto;height:auto;padding:.85em 1.3em;border-radius:999px;background:#3b302b;color:#f8f3ea;font:500 13px/1 var(--sans);letter-spacing:.04em;box-shadow:0 10px 40px rgba(59,48,43,.25)}
+html.studio .sx-fab svg{width:20px;height:20px}
+html.studio.dark .sx-fab{background:var(--s-acc);color:var(--s-acct)}
+@media (max-width:999px){html.studio .sx-fab{bottom:calc(78px + env(safe-area-inset-bottom));right:14px;padding:.75em 1.1em;font-size:12.5px}}
+</style>
 </head>
 <body>
 <div id="ambient" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
@@ -1763,7 +1770,7 @@ function build(){
   '<label class="sx-search">'+ic('search')+'<input id="sxQ" type="search" placeholder="Search bookings or clients..." autocomplete="off" aria-label="Search bookings or clients" /><kbd>Ctrl K</kbd></label>'+
   '<button class="sx-ic" id="sxBell" type="button" aria-label="Requests">'+ic('bell')+'</button><button class="sx-ic" id="sxTheme" type="button" aria-label="Switch theme"></button><span class="sx-date" id="sxDate"></span></header>'+
   '<div class="sx-body" id="sxBody"><div id="sxPage"></div><div id="sxLegacy" hidden></div></div></div>'+
-  '<nav class="sx-bn" aria-label="Main"><button type="button" data-p="overview">'+ic('grid')+'<span>Home</span></button><button type="button" data-p="bookings">'+ic('cal')+'<span>Bookings</span><i id="bnDot"></i></button><button type="button" data-p="clients">'+ic('users')+'<span>Clients</span></button><button type="button" data-p="treatments">'+ic('clip')+'<span>Treatments</span></button><button type="button" data-menu="1">'+ic('dots')+'<span>More</span></button></nav><button class="sx-fab" id="sxFab" type="button" aria-label="Open assistant">'+ic('spark')+'</button><div class="sx-scrim" id="sxScrim"></div><aside class="sx-dr" id="sxDr" aria-hidden="true"></aside><div class="sx-md" id="sxMd"></div>';
+  '<nav class="sx-bn" aria-label="Main"><button type="button" data-p="overview">'+ic('grid')+'<span>Home</span></button><button type="button" data-p="bookings">'+ic('cal')+'<span>Bookings</span><i id="bnDot"></i></button><button type="button" data-p="clients">'+ic('users')+'<span>Clients</span></button><button type="button" data-p="treatments">'+ic('clip')+'<span>Treatments</span></button><button type="button" data-menu="1">'+ic('dots')+'<span>More</span></button></nav><button class="sx-fab" id="sxFab" type="button" aria-label="Open chat with your assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg><span>Chat with your assistant</span></button><div class="sx-scrim" id="sxScrim"></div><aside class="sx-dr" id="sxDr" aria-hidden="true"></aside><div class="sx-md" id="sxMd"></div>';
 }
 
 /* ---------- derived data ---------- */
