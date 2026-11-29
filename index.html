@@ -736,6 +736,7 @@ body{animation:m-load .9s var(--ease) both}
   .hw h2::after{transform:none;transition:none}
 }
 </style>
+<style>@media (max-width:560px){.cb{padding:.7em 1em;font-size:12.5px}}</style>
 </head>
 <body data-mode="dark">
 <div class="grain" aria-hidden="true"></div>
@@ -1048,9 +1049,9 @@ body{animation:m-load .9s var(--ease) both}
 </div>
 
 <!-- ============ CHAT ASSISTANT ============ -->
-<button type="button" class="cb" id="cbOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="cbPanel">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></svg>
-  <span>Ask us</span>
+<button type="button" class="cb" id="cbOpen" aria-label="Chat with the Wealthy Health assistant" aria-haspopup="dialog" aria-expanded="false" aria-controls="cbPanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>
+  <span>Chat with our assistant</span>
 </button>
 <section class="cp" id="cbPanel" role="dialog" aria-label="Wealthy Health assistant" aria-hidden="true">
   <div class="cp__h"><div><b>Wealthy Health</b><span>Ask about services, prices and areas</span></div><button type="button" class="cp__x" id="cbClose" aria-label="Close chat">&times;</button></div>
