@@ -475,6 +475,22 @@ html:not([data-hero]) .hv-a{display:flex}
 .ftotal span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.55}
 .ftotal strong{font:300 clamp(1.6rem,4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .vis-hide{visibility:hidden}
+/* booking: step counter, hold timer, pinned ticks */
+.flow__lab b{font-weight:600;letter-spacing:.12em;margin-right:.9em;color:var(--fg)}
+.hold{display:flex;align-items:center;gap:10px;margin:12px var(--pad) 0;padding:.6em 1em;border:1px solid var(--gold);border-radius:999px;font-size:13px;width:fit-content;max-width:calc(100% - 2*var(--pad))}
+.hold[hidden]{display:none}
+.hold b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold);margin-left:.2em}
+.hold__d{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;animation:holdp 1.6s ease-in-out infinite}
+.hold.low b{color:#e0674a}.hold.low{border-color:#e0674a}.hold.low .hold__d{background:#e0674a}
+@keyframes holdp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.hold__d{animation:none}}
+.flow__bar{flex-wrap:wrap}
+.flow__bar .agree{display:none;flex:1 0 100%;grid-template-columns:1fr 1fr;gap:6px 28px;margin:0;max-width:none;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px}
+.flow__bar.ticks .agree{display:grid}
+.flow__bar .agree .chk{font-size:13px;line-height:1.4;min-height:0}
+.flow__bar .agree.err .chk:first-child .chk__b{border-color:#e0674a}
+@media (max-width:700px){.flow__bar .agree{grid-template-columns:1fr}.hold{font-size:12px}}
+
 
 /* reveal: elements already in view stay visible; only below-fold ones wait */
 .rv-wait{opacity:0;transform:translateY(26px)}
@@ -964,6 +980,7 @@ body{animation:m-load .9s var(--ease) both}
     <button type="button" class="x" id="fclose" aria-label="Close booking"><span></span><span></span></button>
   </div>
   <div class="flow__prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hold" id="hold" hidden role="timer" aria-live="off"><span class="hold__d" aria-hidden="true"></span><span>Your chosen time is available for <b id="holdT">10:00</b></span></div>
 
   <div class="flow__stage" id="stage" data-dir="fwd">
     <section class="step" id="sc-cat" aria-labelledby="q-cat"><div class="step__in">
@@ -1016,10 +1033,6 @@ body{animation:m-load .9s var(--ease) both}
       </div>
       <div class="f st" id="healthF" style="margin-top:22px"><label for="health">Health notes <span style="opacity:.6">(optional)</span></label><textarea id="health" maxlength="500" rows="2" placeholder="Pregnancy, injuries, allergies, conditions, areas to avoid"></textarea></div>
       <p class="fine2 st" style="margin:14px 0 4px">Free to change or cancel up to 4 hours before. Later cancellations and no-shows may be charged. We send a reminder the day before.</p>
-      <div class="agree st" id="agree">
-        <label class="chk"><input type="checkbox" id="terms" /><span class="chk__b" aria-hidden="true"></span><span>I have read and agree to the Wealthy Health <button type="button" class="tlink" id="termsLink">policy and terms</button>.</span></label>
-        <label class="chk"><input type="checkbox" id="offers" /><span class="chk__b" aria-hidden="true"></span><span>Send me offers and discounts from Wealthy Health. <em style="opacity:.55">(optional)</em></span></label>
-      </div>
       <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
       <p class="msg" id="msg" role="alert"></p>
     </div></section>
@@ -1042,6 +1055,10 @@ body{animation:m-load .9s var(--ease) both}
     <div class="pop__card" id="popCard" role="dialog" aria-modal="true" aria-label="Pick"></div>
   </div>
   <div class="flow__bar" id="fbar">
+    <div class="agree" id="agree">
+        <label class="chk"><input type="checkbox" id="terms" /><span class="chk__b" aria-hidden="true"></span><span>I have read and agree to the Wealthy Health <button type="button" class="tlink" id="termsLink">policy and terms</button>.</span></label>
+        <label class="chk"><input type="checkbox" id="offers" /><span class="chk__b" aria-hidden="true"></span><span>Send me offers and discounts from Wealthy Health. <em style="opacity:.55">(optional)</em></span></label>
+      </div>
     <button type="button" class="link" id="fback">← Back</button>
     <div class="ftotal" id="ftotal"><span>Estimate</span><strong id="fTotal">P0</strong></div>
     <button type="button" class="btn btn--solid" id="fnext">Continue <span class="arr">→</span></button>
@@ -1505,7 +1522,8 @@ function show(name,dir){
   setTimeout(function(){var f=$('.step.on input,.step.on .opt,.step.on .trow,.step.on .day[aria-pressed="true"]');},0);
 }
 function updateChrome(){
-  $('#lab').textContent=LABELS[cur]||'';
+  var pn=PROG[cur]||0;$('#lab').innerHTML=cur==='done'?'Done':'<b>'+pn+'/3</b>'+LABELS[cur];
+  $('#fbar').classList.toggle('ticks',cur==='you');holdSync();
   $$('#prog i').forEach(function(i,k){i.classList.toggle('on',k<(PROG[cur]||0))});
   var bar=$('#fbar'),back=$('#fback'),nx=$('#fnext'),tot=$('#ftotal');
   bar.classList.toggle('gone',cur==='done');
@@ -1516,6 +1534,29 @@ function updateChrome(){
   nx.disabled=(cur==='when'&&!(S.date&&S.time))||(cur==='you'&&!$('#terms').checked);
   tot.classList.toggle('on',S.t>=0&&cur!=='cat');
   if(S.t>=0)countTo(total());
+}
+/* 10-minute hold on the chosen time */
+var HOLD=600,holdEnd=0,holdKey='',holdIv=0;
+function fmtHold(n){return Math.floor(n/60)+':'+('0'+(n%60)).slice(-2)}
+function holdSync(){
+  var h=$('#hold'),on=!!(S.date&&S.time)&&(cur==='when'||cur==='you')&&flow.classList.contains('open');
+  var key=S.date+'|'+S.time;
+  if(S.date&&S.time){if(key!==holdKey){holdKey=key;holdEnd=Date.now()+HOLD*1000}}else{holdKey='';holdEnd=0}
+  if(cur==='done')holdKey='',holdEnd=0;
+  h.hidden=!on;
+  clearInterval(holdIv);
+  if(on){holdTick();holdIv=setInterval(holdTick,1000)}
+}
+function holdTick(){
+  var left=Math.max(0,Math.ceil((holdEnd-Date.now())/1000));
+  $('#holdT').textContent=fmtHold(left);
+  $('#hold').classList.toggle('low',left<=60);
+  var h=$('#hold');h.setAttribute('aria-label','Time held for '+fmtHold(left));
+  if(left<=0){
+    clearInterval(holdIv);S.time='';holdKey='';holdEnd=0;
+    syncWhen();show('when','back');updateChrome();
+    toast('Your held time ran out. Please choose a time again.');
+  }
 }
 function back(){
   var i=SCREENS.indexOf(cur);
@@ -1580,6 +1621,7 @@ function openFlow(o){
   setTimeout(function(){flow.focus({preventScroll:true})},50);
 }
 function closeFlow(){
+  clearInterval(holdIv);$('#hold').hidden=true;
   flow.classList.remove('open');flow.setAttribute('aria-hidden','true');
   document.documentElement.style.overflow='';
   if(lastTrigger&&lastTrigger.focus)lastTrigger.focus({preventScroll:true});
